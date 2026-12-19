@@ -298,14 +298,6 @@
         "work_type"
       ]
     },
-    "create_client_job_role_desk": {
-      "required": [
-        "job_id"
-      ],
-      "optional": [
-        "expected_company_id"
-      ]
-    },
     "create_company": {
       "required": [
         "name"
