@@ -8,7 +8,7 @@ Read-only source review used the Zionic recruitment repository at commit 35f7abc
 
 | Workflow | Included here | Boundary |
 |---|---|---|
-| Role intake/calibration | recruitment-intake: client job, source-backed brief, review/revision, linked desk | Commercial contracts, invoices and staff provisioning are outside this skill |
+| Role intake/calibration | recruitment-intake: client job, source-backed brief, review/revision, link to an existing desk | Commercial contracts, invoices and staff provisioning are outside this skill |
 | Evidence-based screening | candidate-pipeline screening reference | Human conversation/credential verification remain external; no protected-trait inference |
 | Scoped representation | candidate-submission consent/version checklist and optional e-sign lifecycle | Approved jurisdiction-specific master required; no generic legal contract authored |
 | Shortlist/submission | candidate-submission: consistent criteria, duplicate/history review, material/recipient checks, reviewed native send | Sends only from the approved review card; adding to a shortlist sends nothing |
