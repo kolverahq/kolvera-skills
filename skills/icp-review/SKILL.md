@@ -2,7 +2,7 @@
 name: icp-review
 description: Diagnose and refine a Kolvera desk's roles, buyers, industries, geography and size rules; audit its company map with approval.
 metadata:
-  last_verified: "2026-10-14"
+  last_verified: "2026-12-19"
   compatible_tools: "Kolvera MCP; inspect live capabilities"
 ---
 
@@ -186,18 +186,18 @@ Read back authorised updates. After an uncertain response, compare saved fields 
 
 Based on the review:
 → **Re-run `diagnose_desk`** to confirm the discovery queue tightened after your sector/size fixes — the `by_sector` and `flags` should be visibly cleaner.
-→ "Now that the ICP is tighter, it's worth re-running Deep Research — the results should be more focused."
+→ "Now that the ICP is tighter, it's worth re-running Deep Research. A desk edited since its last report runs fresh, at 38 credits. Want me to?"
 → "Your scrape config was built off the old ICP keywords. I'd suggest updating it to match. Should I review it?"
 → "You have [X] companies in the ICP from before this review. Some of them might no longer fit the tighter criteria. Want me to run an ICP cleanse to check?"
 
 ## Step 6 — Audit the company map (the cleanse, when the user says yes)
 
-The queue fixes stop NEW noise; companies mapped under the old settings are still on the desk. A real audit (Jul 2026) found 33-67% of mapped companies on long-running desks were wrong-vertical or invalid.
+The queue fixes stop NEW noise; companies mapped under the old settings are still on the desk. Long-running desks often carry many of them.
 
 1. `list_icp_companies` for the desk. Judge every company against the desk's `who_fits` / vertical — name + industry + notes. Be strict: borderline ≠ valid.
 2. Bucket: **valid** (stays) / **wrong vertical** (belongs on a different desk) / **invalid** (outside this desk's approved industry/size/geography rules, or a verified duplicate) / **unsure**.
-3. `research_company` (1 cr each — confirm spend first) on the unsures, then re-bucket on the findings. Watch for: no local operations, services-not-product, acquired/defunct, misidentified records.
-4. Execute: `bulk_unlink_companies_from_icp` for invalid; `move_companies_between_icps` for wrong-vertical (keeps the company, files it right — prospects move with it).
+3. `research_company` with icp_id (16 credits each at 19 December 2026 when the company is confirmed; agree spend first, at most 3 at a time) on the unsures, then re-bucket on the findings. Watch for: no local operations, services-not-product, acquired/defunct, misidentified records.
+4. Execute: `resolve_desk_company` with action="dismiss" for invalid (keeps the evidence and stops later sweeps re-filing the company; takes up to 500 company_ids); `move_companies_between_icps` for wrong-vertical (keeps the company, files it right — prospects move with it).
 5. **Never remove a company with live BD state.** Check `bd_status` — a reply, meeting, or active sequence means you flag it to the user and leave it. Removal there is always a human decision.
 6. Report the before/after count and any BD triggers the research surfaced (companies hiring the roles the user places are warm leads, not just noise).
 

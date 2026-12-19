@@ -2,7 +2,7 @@
 name: job-scrape
 description: Run approved Kolvera job-board configs, inspect async results and quality, and curate relevant pipeline jobs.
 metadata:
-  last_verified: "2026-10-14"
+  last_verified: "2026-12-19"
   compatible_tools: "Kolvera MCP; inspect live capabilities"
 ---
 
@@ -10,7 +10,7 @@ metadata:
 
 Scrape job boards for live postings matching an ICP. Companies actively hiring are the highest-intent targets. Covers config creation, scrape execution, quality gate analysis, and pipeline filtering.
 
-**Credit cost:** Uses monthly scrape allowance, not credits.
+**Credit cost at 19 December 2026:** scrapes use credits. Each newly saved job costs 1, and each SEEK search a scan runs costs 4. More keywords and more locations mean more searches. Estimate the cost and agree a cap first. Trial accounts may have a separate scrape limit.
 
 ## Consultative approach
 
@@ -27,7 +27,7 @@ Check for existing configs: `list_scrape_configs`. If one is aligned to the targ
 
 **Create a new config (if needed):**
 → Fastest path: `run_job_scrape` with an `icp_id` — builds a full config and starts the scrape in one call. Always pass `icp_id` so discovered companies auto-map.
-→ For a targeted one-off: pass manual keywords and locations alongside `icp_id`. Your values drive the run but discoveries still map to the ICP.
+→ Manual keywords and locations passed with `icp_id` are saved onto the desk's config. They are not a one-off: every later scheduled run uses them. By default they are added to the saved set. replace=true narrows the desk permanently, so use it only when the user asks for that.
 
 **Important:** Always pass `icp_id`. Scrapes without it create orphaned pipeline data. Check `list_scrape_configs` first to avoid duplicate configs.
 
@@ -35,7 +35,7 @@ Check for existing configs: `list_scrape_configs`. If one is aligned to the targ
 
 Inspect supported sources and supplier health in the live tool. Common sources include seek, indeed, linkedin and reed; choose source/location for this market. Supplier failure is not permission for blind retries.
 Keep each source/config receipt separate; avoid launching a duplicate of an already-running config.
-→ Use `run_saved_config` when a config already exists
+→ Use `run_saved_config` when a config already exists. It scrapes every saved location. A re-run of the same board within an hour is skipped; within 24 hours it returns new listings only
 → Poll `get_scrape_progress` every ~90 seconds
 
 **Timing benchmarks:**
@@ -64,7 +64,7 @@ Apply suggested excludes: `update_search_config_excludes` — only after user co
 
 **Cross-reference with the ICP:**
 → Which hiring companies are already in the ICP?
-→ Which are new and should be added? `link_company_to_icp`
+→ Which are new and should be added? `link_entity` with entity_type="company", target_type="icp" and a tier
 → Flag any already being handled manually
 
 **Shortlist strong matches:**

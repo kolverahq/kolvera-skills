@@ -2,7 +2,7 @@
 name: company-research
 description: Review a Kolvera company, enrich approved evidence gaps and identify relevant buyers and hiring signals.
 metadata:
-  last_verified: "2026-10-14"
+  last_verified: "2026-12-19"
   compatible_tools: "Kolvera MCP; inspect live capabilities"
 ---
 
@@ -12,7 +12,7 @@ Read [Operations contract](references/operations.md) before acting.
 
 Run a comprehensive research pass on a single target company. Pulls everything Kolvera knows, enriches gaps, and surfaces actionable intelligence.
 
-**Credit cost:** 1 credit for AI research. 2 credits per contact found with verified email.
+**Credit cost at 19 December 2026:** 16 credits for AI research, charged only when the run confirms which company it is. 20 credits per contact found with a verified email. Agree both before starting.
 
 ## Step 1 — Find or create the company
 
@@ -20,9 +20,11 @@ Run a comprehensive research pass on a single target company. Pulls everything K
 → If found: `get_company` for the full record
 → If not found: `create_company` with name and domain (but prefer `search_companies` first — scrapes create richer records automatically)
 
-## Step 2 — Run AI research (1 credit)
+## Step 2 — Run AI research (16 credits)
 
-→ `research_company` with the company ID
+→ `research_company` with the company ID. Pass icp_id when the company is on a desk, so a same-named company elsewhere is not matched
+→ Run at most 3 at a time
+→ If it returns identity_needs_review, confirm the company before running it again
 → Returns: industry analysis, competitive positioning, recent news, technology stack, growth signals
 
 ## Step 3 — Pull existing contacts
@@ -34,8 +36,8 @@ Run a comprehensive research pass on a single target company. Pulls everything K
 ## Step 4 — Find missing decision-makers
 
 If key buyer titles are missing:
-→ `find_company_contacts` with the company ID (async, 2 credits per contact found with verified email)
-→ Poll `get_enrichment_job` every 15-30 seconds
+→ `find_company_contacts` with the company ID and icp_id (async, 20 credits per contact found with verified email)
+→ Poll `get_enrichment_job` every 15-30 seconds and stop on any terminal status
 → Review results — enrichment often returns ICs rather than decision-makers
 
 For companies under 50 employees where enrichment returns zero:

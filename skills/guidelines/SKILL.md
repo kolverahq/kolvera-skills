@@ -2,7 +2,7 @@
 name: guidelines
 description: Apply Kolvera workflow boundaries for account identity, evidence, authorised edits, credit budgets, async jobs and external sending.
 metadata:
-  last_verified: "2026-10-14"
+  last_verified: "2026-12-19"
   compatible_tools: "Kolvera MCP; inspect live capabilities"
 ---
 
@@ -12,7 +12,7 @@ Read [Operations contract](references/operations.md). The same rules apply in Cl
 
 Review the selected account/desk and current records. Explain material targeting, identity or quality problems before acting. Ask targeted questions only where missing information changes the outcome; reuse already-provided answers and authorisation.
 
-Execute authorised edits within scope without repeatedly requesting permission. Set a cap before paid discovery/enrichment and show actual spend and useful results. A scope change or higher cost needs renewed authority; another approved loop inside the cap does not.
+Execute authorised edits within scope without repeatedly requesting permission. Check current prices with `get_guide` (name="mcp-tips"), then set a cap before paid discovery/enrichment and show actual spend and useful results. A scope change or higher cost needs renewed authority; another approved loop inside the cap does not.
 
 Drafting, triaging or building a campaign does not authorise sending. Preview recipients, channel, content, sender and schedule before explicit launch. Pending-action approval can send, so reading a queue is not permission to approve all items.
 

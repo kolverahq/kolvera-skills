@@ -7,7 +7,7 @@ Use diagnose_rmp when available to check map/desk/campaign linkage and gaps. Rev
 Separate sourced fact, candidate statement and recruiter interpretation. Resolve missing evidence before publishing claims. Generic report/desk counts do not prove candidate-specific fit.
 
 ## Staged disclosure
-A useful Float structure is tease -> proof -> reviewed profile/fit constraints -> optional close. Adapt touch count and timing to user and audience; do not present conversion guarantees.
+A useful Float structure is tease -> proof -> reviewed profile/fit constraints -> optional close. New Float drafts default to three touches (num_steps 3 to 5). Adapt touch count and timing to user and audience; do not present conversion guarantees.
 Keep identity and unique employer/history details inside approved disclosure scope. Named submission needs explicit recipient/role/material consent even if anonymous marketing was previously approved.
 Link or attach only the reviewed current client-facing version. Do not expose source transcripts, private notes, contractor pay or internal profitability.
 
@@ -16,7 +16,7 @@ Confirm currency, salary/rate period, base versus OTE, employment type and locat
 
 ## Tokens and preview
 Read list_campaign_variables. A buyer-led contact's job_title can be their own title, not an advertised vacancy; never infer an open role from it.
-signal may be a sentence fragment. Frame it grammatically and preview both present and absent cases. A missing variable must not produce a fabricated hiring claim.
+outreach_opener is a complete sentence: use it alone, never after words such as "Saw" or "Noticed". signal may be a sentence fragment. Frame it grammatically and preview both present and absent cases. A missing variable must not produce a fabricated hiring claim.
 Use approved brand/signature; avoid adding a second signature when the platform appends one.
 Preview the intended sender, recipient, profile link/attachments and complete rendered message before launch. An anonymised link still needs publication review.
 

@@ -2,7 +2,7 @@
 name: prospect-sort
 description: Classify a reviewed Kolvera contact batch as buyers, candidates or irrelevant; link the correct desk, pool or hot list.
 metadata:
-  last_verified: "2026-10-14"
+  last_verified: "2026-12-19"
   compatible_tools: "Kolvera MCP; inspect live capabilities"
 ---
 
@@ -31,7 +31,7 @@ Sort into three buckets based on title and role:
 
 **CANDIDATE** — People who could be placed (recruitment users only)
 → Titles that match roles the user recruits for
-→ These go into Reverse Market Profile (RMP) profiles
+→ These go into the desk's Talent Pool, or a Reverse Market Profile (RMP) when they suit an existing one
 
 **SKIP** — Irrelevant
 → Wrong function (e.g. CTO when selling a non-technical service)
@@ -44,12 +44,12 @@ Present the sorted list to the user with contact IDs and reasoning.
 ## Step 3 — Link contacts
 
 **Prospects:**
-→ `link_prospect_to_icp` to attach to the target ICP
+→ `link_entity` with entity_type="prospect", target_type="icp" to attach to the target desk
 → Or `add_to_hot_list` to place directly into a campaign-ready list
 
 **Candidates (recruitment):**
-→ `bulk_link_candidates_to_reverse_market_profile` — takes a links list where each item is `{contact_id, reverse_market_profile_id}`. Cap 200 per call — keep batches ≤100 as 200 can time out.
-Check `list_reverse_market_profiles` first. If no suitable profile exists, request the supported app creation step; current MCP does not expose initial creation. Verify the resulting profile/desk before linking.
+→ `link_entity` with entity_type="candidate", target_type="icp" to add them to the desk's Talent Pool. Up to 200 IDs per call
+→ For an RMP, check `list_reverse_market_profiles` first, then use target_type="reverse_market_profile". A new RMP is created in the Kolvera app, not through MCP
 → Use desk-prefix naming (e.g. "Perm — Implementation Consultant")
 
 **Skip:**

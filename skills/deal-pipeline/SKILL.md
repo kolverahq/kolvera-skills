@@ -2,7 +2,7 @@
 name: deal-pipeline
 description: Review Kolvera sales prospects, client relationships and supported activity evidence; update authorised stages and next actions.
 metadata:
-  last_verified: "2026-10-14"
+  last_verified: "2026-12-19"
   compatible_tools: "Kolvera MCP; inspect live capabilities"
 ---
 
@@ -35,12 +35,13 @@ Flag prospects that have not moved stages within expected timeframes:
 → **Meeting booked 5+ days ago** with no update — confirm meeting happened, update stage
 → **Lost** — review reason. Anything worth re-engaging in 30-60 days?
 
-Check `prospect_next_action_date` on each contact. Flag any overdue. Stage-age claims require dated stage evidence; updated_at is not proof when a stage changed. Mark unknown age explicitly.
+Check `prospect_next_action_date` on each contact. Flag any overdue. `list_follow_ups` shows dated tasks, including overdue ones. `get_contact_activity` gives dated history for one person. Stage-age claims require dated stage evidence; updated_at is not proof when a stage changed. Mark unknown age explicitly.
 
 ## Step 3 — Review active campaigns
 
 → `list_campaigns` — which campaigns are running against this ICP?
 → `get_campaign_stats` — performance metrics
+→ `get_campaign_engagement` — who replied, clicked or opened
 → `get_campaign_enrollments` — who is at which step? Anyone completing the sequence with no reply?
 
 Prospects completing the full sequence with no engagement may need:

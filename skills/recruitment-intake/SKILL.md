@@ -2,7 +2,7 @@
 name: recruitment-intake
 description: Turn a reviewed recruitment brief and authorised source evidence into a Kolvera client job, role brief and linked role desk.
 metadata:
-  last_verified: "2026-10-14"
+  last_verified: "2026-12-19"
   compatible_tools: "Kolvera MCP; inspect live capabilities"
 ---
 
