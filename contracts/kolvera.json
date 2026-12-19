@@ -1,14 +1,16 @@
 {
-  "verified_at": "2026-10-14",
-  "product_source_sha": "270642ad3f14bd368e28615d5f94c3df456ccc0b",
+  "verified_at": "2026-12-19",
+  "product_source_sha": "9cb18e5939572c20287f70afb827774605529fcd",
   "prices": {
-    "deep_research": 6,
-    "deep_research_expand": 4,
-    "intel_report": 23,
-    "phone_enrichment": 2,
-    "phone_enrichment_company": 2,
-    "phone_cache_direct": 2,
-    "phone_cache_company": 1,
+    "deep_research": 38,
+    "deep_research_expand": 19,
+    "intel_report": 19,
+    "exa_research": 16,
+    "email_enrichment": 20,
+    "phone_enrichment": 20,
+    "phone_enrichment_company": 20,
+    "phone_cache_direct": 20,
+    "phone_cache_company": 10,
     "phone_lusha_byok": 0
   },
   "tools": {
@@ -29,7 +31,8 @@
         "campaign_id"
       ],
       "optional": [
-        "confirm"
+        "confirm",
+        "inbox_choice"
       ]
     },
     "activate_desk": {
@@ -83,7 +86,14 @@
         "action_id"
       ],
       "optional": [
-        "edited_body"
+        "edited_body",
+        "email_body",
+        "email_subject",
+        "offer_amount",
+        "send_email",
+        "send_sms",
+        "sms_body",
+        "start_date"
       ]
     },
     "archive_client_job": {
@@ -164,6 +174,37 @@
         "dry_run"
       ]
     },
+    "bulk_update_follow_ups": {
+      "required": [
+        "action",
+        "expected_updated_at"
+      ],
+      "optional": [
+        "until"
+      ]
+    },
+    "confirm_interview_booking": {
+      "required": [
+        "automation_id",
+        "review_hash",
+        "revision"
+      ],
+      "optional": []
+    },
+    "confirm_submission_send": {
+      "required": [
+        "preparation_id",
+        "review_hash"
+      ],
+      "optional": [
+        "attach_cv",
+        "cc_contact_ids",
+        "cv_document_id",
+        "inbox_id",
+        "recipient_contact_id",
+        "report_id"
+      ]
+    },
     "create_business_context": {
       "required": [
         "name"
@@ -175,6 +216,7 @@
         "edge",
         "pricing",
         "set_as_primary",
+        "visibility",
         "voice",
         "what",
         "workflow"
@@ -217,6 +259,7 @@
       "optional": [
         "channel",
         "delay_days",
+        "invitation_note_mode",
         "subject",
         "variant",
         "wait_for"
@@ -270,6 +313,8 @@
       "optional": [
         "domain",
         "employee_estimate",
+        "hq_location",
+        "hq_state",
         "idempotency_key",
         "industry",
         "location",
@@ -281,6 +326,7 @@
         "first_name"
       ],
       "optional": [
+        "company_id",
         "company_name",
         "email",
         "idempotency_key",
@@ -293,6 +339,39 @@
         "recruiter_url",
         "sales_nav_url",
         "title"
+      ]
+    },
+    "create_esign_document": {
+      "required": [
+        "title"
+      ],
+      "optional": [
+        "candidate_id",
+        "company_id",
+        "contact_id",
+        "custom_message",
+        "fields",
+        "file_base64",
+        "filename",
+        "idempotency_key",
+        "job_id",
+        "merge_values",
+        "purpose",
+        "signers",
+        "source_file_id",
+        "template_id"
+      ]
+    },
+    "create_follow_up": {
+      "required": [
+        "due_at",
+        "request_key",
+        "title"
+      ],
+      "optional": [
+        "contact_id",
+        "description",
+        "priority"
       ]
     },
     "create_hot_list": {
@@ -328,6 +407,7 @@
         "target_company_sizes",
         "target_departments",
         "target_funding_stage",
+        "target_hq_countries",
         "target_industries",
         "target_locations",
         "target_revenue_range",
@@ -340,7 +420,10 @@
       "required": [
         "contact_id"
       ],
-      "optional": []
+      "optional": [
+        "confirmation",
+        "detach_retained"
+      ]
     },
     "diagnose_desk": {
       "required": [
@@ -348,9 +431,30 @@
       ],
       "optional": []
     },
+    "diagnose_rmp": {
+      "required": [
+        "profile_id"
+      ],
+      "optional": []
+    },
+    "dismiss_all_new_leads": {
+      "required": [
+        "profile_id"
+      ],
+      "optional": [
+        "keep",
+        "profile_type"
+      ]
+    },
     "dismiss_pending_action": {
       "required": [
         "action_id"
+      ],
+      "optional": []
+    },
+    "download_esign_document": {
+      "required": [
+        "document_id"
       ],
       "optional": []
     },
@@ -407,7 +511,16 @@
         "profile_id",
         "profile_revision",
         "request_id",
+        "sequence_length",
         "step_hints"
+      ]
+    },
+    "generate_candidate_call_prep": {
+      "required": [
+        "contact_id"
+      ],
+      "optional": [
+        "force"
       ]
     },
     "generate_client_job_role_brief": {
@@ -447,6 +560,14 @@
         "length"
       ]
     },
+    "generate_prospect_call_prep": {
+      "required": [
+        "contact_id"
+      ],
+      "optional": [
+        "force"
+      ]
+    },
     "generate_role_intel_report": {
       "required": [
         "reverse_market_profile_id"
@@ -472,6 +593,16 @@
       ],
       "optional": []
     },
+    "get_campaign_engagement": {
+      "required": [
+        "campaign_id"
+      ],
+      "optional": [
+        "filter",
+        "page",
+        "per_page"
+      ]
+    },
     "get_campaign_enrollments": {
       "required": [
         "campaign_id"
@@ -494,6 +625,34 @@
       ],
       "optional": []
     },
+    "get_candidate_call_prep": {
+      "required": [
+        "contact_id"
+      ],
+      "optional": []
+    },
+    "get_candidate_conditions": {
+      "required": [
+        "contact_id"
+      ],
+      "optional": []
+    },
+    "get_candidate_pay": {
+      "required": [
+        "contact_id"
+      ],
+      "optional": [
+        "include_sources"
+      ]
+    },
+    "get_candidate_readiness": {
+      "required": [
+        "contact_id"
+      ],
+      "optional": [
+        "job_start"
+      ]
+    },
     "get_client_job": {
       "required": [
         "job_id"
@@ -506,7 +665,11 @@
       "required": [
         "company_id"
       ],
-      "optional": []
+      "optional": [
+        "history_include_payload",
+        "history_limit",
+        "history_offset"
+      ]
     },
     "get_company_contacts": {
       "required": [
@@ -526,13 +689,46 @@
         "include_transcripts"
       ]
     },
+    "get_contact_activity": {
+      "required": [
+        "contact_id"
+      ],
+      "optional": [
+        "cursor",
+        "limit"
+      ]
+    },
+    "get_conversation": {
+      "required": [
+        "conversation_id"
+      ],
+      "optional": [
+        "after",
+        "include_transcript",
+        "version"
+      ]
+    },
     "get_credit_balance": {
       "required": [],
       "optional": []
     },
+    "get_credit_history": {
+      "required": [],
+      "optional": [
+        "action",
+        "page",
+        "per_page"
+      ]
+    },
     "get_enrichment_job": {
       "required": [
         "job_key"
+      ],
+      "optional": []
+    },
+    "get_esign_document": {
+      "required": [
+        "document_id"
       ],
       "optional": []
     },
@@ -542,6 +738,12 @@
         "submission_id"
       ],
       "optional": []
+    },
+    "get_guide": {
+      "required": [],
+      "optional": [
+        "name"
+      ]
     },
     "get_hot_list": {
       "required": [
@@ -559,6 +761,7 @@
         "companies_limit",
         "companies_offset",
         "count_only",
+        "desk_choice",
         "icp_id",
         "include_companies",
         "profile_id"
@@ -570,9 +773,25 @@
       ],
       "optional": []
     },
+    "get_interview_booking_review": {
+      "required": [
+        "automation_id"
+      ],
+      "optional": []
+    },
     "get_morning_brief": {
       "required": [],
       "optional": []
+    },
+    "get_performance_dashboard": {
+      "required": [],
+      "optional": [
+        "anchor_date",
+        "consultant",
+        "grain",
+        "metric_ids",
+        "reporting_timezone"
+      ]
     },
     "get_pipeline_job": {
       "required": [
@@ -588,6 +807,12 @@
         "revision"
       ]
     },
+    "get_prospect_call_prep": {
+      "required": [
+        "contact_id"
+      ],
+      "optional": []
+    },
     "get_research_report": {
       "required": [
         "report_id"
@@ -596,11 +821,57 @@
         "fields"
       ]
     },
+    "get_reverse_market_profile": {
+      "required": [
+        "profile_id"
+      ],
+      "optional": []
+    },
     "get_scrape_progress": {
       "required": [],
       "optional": [
         "run_id",
         "source"
+      ]
+    },
+    "get_submission_readiness": {
+      "required": [
+        "candidate_contact_id",
+        "job_id"
+      ],
+      "optional": [
+        "expected_company_id"
+      ]
+    },
+    "get_submission_send_review": {
+      "required": [
+        "preparation_id"
+      ],
+      "optional": [
+        "attach_cv",
+        "cc_contact_ids",
+        "cv_document_id",
+        "inbox_id",
+        "recipient_contact_id",
+        "report_id"
+      ]
+    },
+    "get_today": {
+      "required": [],
+      "optional": []
+    },
+    "get_today_candidate_pipeline": {
+      "required": [],
+      "optional": [
+        "per_column"
+      ]
+    },
+    "hide_leads": {
+      "required": [
+        "profile_id"
+      ],
+      "optional": [
+        "job_ids"
       ]
     },
     "ingest_scraped_profiles": {
@@ -620,6 +891,18 @@
         "tier"
       ]
     },
+    "link_entity": {
+      "required": [
+        "entity_ids",
+        "entity_type",
+        "target_id",
+        "target_type"
+      ],
+      "optional": [
+        "tier",
+        "update_existing"
+      ]
+    },
     "link_prospect_to_icp": {
       "required": [
         "contact_id",
@@ -628,6 +911,25 @@
       "optional": []
     },
     "list_business_contexts": {
+      "required": [],
+      "optional": []
+    },
+    "list_calls": {
+      "required": [],
+      "optional": [
+        "consultant",
+        "days",
+        "direction",
+        "include_unlinked",
+        "limit",
+        "offset",
+        "scope",
+        "since",
+        "until",
+        "user"
+      ]
+    },
+    "list_campaign_variables": {
       "required": [],
       "optional": []
     },
@@ -651,7 +953,10 @@
       "required": [
         "job_id"
       ],
-      "optional": []
+      "optional": [
+        "page",
+        "per_page"
+      ]
     },
     "list_client_job_shortlist": {
       "required": [
@@ -659,7 +964,8 @@
       ],
       "optional": [
         "expected_company_id",
-        "include_history"
+        "include_history",
+        "include_long_list"
       ]
     },
     "list_client_job_shortlist_events": {
@@ -677,6 +983,48 @@
         "include_archived"
       ]
     },
+    "list_esign_documents": {
+      "required": [],
+      "optional": [
+        "candidate_id",
+        "company_id",
+        "contact_id",
+        "job_id",
+        "page",
+        "per_page",
+        "status"
+      ]
+    },
+    "list_esign_source_files": {
+      "required": [],
+      "optional": [
+        "candidate_id",
+        "company_id",
+        "contact_id",
+        "job_id",
+        "kinds",
+        "page",
+        "per_page"
+      ]
+    },
+    "list_esign_templates": {
+      "required": [],
+      "optional": [
+        "page",
+        "per_page",
+        "purpose"
+      ]
+    },
+    "list_follow_ups": {
+      "required": [],
+      "optional": [
+        "limit",
+        "priority",
+        "search",
+        "source",
+        "status"
+      ]
+    },
     "list_form_submissions": {
       "required": [
         "form_id"
@@ -690,9 +1038,28 @@
       "required": [],
       "optional": []
     },
+    "list_icp_candidates": {
+      "required": [],
+      "optional": [
+        "avg_tenure_max",
+        "desk_choice",
+        "employer_count_max",
+        "icp_id",
+        "limit",
+        "offset",
+        "profile_id",
+        "q",
+        "role_family",
+        "status",
+        "tenure_max",
+        "tenure_min",
+        "total_experience_min"
+      ]
+    },
     "list_icp_companies": {
       "required": [],
       "optional": [
+        "desk_choice",
         "fields",
         "icp_id",
         "limit",
@@ -713,6 +1080,7 @@
     "list_icp_prospects": {
       "required": [],
       "optional": [
+        "desk_choice",
         "email_status",
         "filter_by_titles",
         "icp_id",
@@ -760,7 +1128,8 @@
         "order",
         "profile_type",
         "projection_revision",
-        "role"
+        "role",
+        "scraped_after"
       ]
     },
     "list_pending_actions": {
@@ -799,6 +1168,12 @@
         "per_page"
       ]
     },
+    "list_stale_candidates": {
+      "required": [],
+      "optional": [
+        "days"
+      ]
+    },
     "move_companies_between_icps": {
       "required": [
         "dest_icp_id",
@@ -823,6 +1198,114 @@
         "new_job_title"
       ]
     },
+    "preview_esign_document": {
+      "required": [
+        "document_id"
+      ],
+      "optional": []
+    },
+    "preview_interview_booking": {
+      "required": [
+        "scheduled_at"
+      ],
+      "optional": [
+        "add_google_meet",
+        "address",
+        "automation_id",
+        "calendar_token_id",
+        "candidate_id",
+        "client_cc",
+        "client_email",
+        "client_name",
+        "consultant_user_ids",
+        "description",
+        "duration_minutes",
+        "interview_format",
+        "job_id",
+        "timezone"
+      ]
+    },
+    "preview_submission_send": {
+      "required": [
+        "body_text",
+        "preparation_id",
+        "subject"
+      ],
+      "optional": [
+        "attach_cv",
+        "cc_contact_ids",
+        "cv_document_id",
+        "inbox_id",
+        "model_id",
+        "recipient_contact_id",
+        "report_id",
+        "source_ids"
+      ]
+    },
+    "process_post_call": {
+      "required": [],
+      "optional": [
+        "contact_id",
+        "conversation_id",
+        "dry_run",
+        "meeting_id",
+        "request_id",
+        "source_type"
+      ]
+    },
+    "record_candidate_conditions": {
+      "required": [
+        "conditions",
+        "contact_id"
+      ],
+      "optional": [
+        "expected_event_id",
+        "source"
+      ]
+    },
+    "record_candidate_pay": {
+      "required": [
+        "contact_id",
+        "pay"
+      ],
+      "optional": [
+        "expected_event_id",
+        "source"
+      ]
+    },
+    "record_candidate_readiness": {
+      "required": [
+        "contact_id",
+        "readiness"
+      ],
+      "optional": [
+        "expected_event_id",
+        "source"
+      ]
+    },
+    "refresh_morning_brief": {
+      "required": [],
+      "optional": []
+    },
+    "regenerate_reverse_market_profile": {
+      "required": [
+        "profile_id"
+      ],
+      "optional": [
+        "apply",
+        "context"
+      ]
+    },
+    "remind_esign_signer": {
+      "required": [
+        "document_id",
+        "idempotency_key",
+        "signer_id"
+      ],
+      "optional": [
+        "acknowledge_uncertain"
+      ]
+    },
     "remove_client_job_shortlist_candidate": {
       "required": [
         "candidate_id",
@@ -841,6 +1324,18 @@
         "icp_id"
       ]
     },
+    "resolve_desk_company": {
+      "required": [],
+      "optional": [
+        "action",
+        "company_id",
+        "company_ids",
+        "icp_id",
+        "profile_id",
+        "sub_niche",
+        "target_profile_id"
+      ]
+    },
     "restore_client_job_shortlist_candidate": {
       "required": [
         "candidate_id",
@@ -849,6 +1344,12 @@
       "optional": [
         "expected_company_id"
       ]
+    },
+    "resume_find_contacts_job": {
+      "required": [
+        "job_key"
+      ],
+      "optional": []
     },
     "review_client_job_role_brief": {
       "required": [
@@ -864,6 +1365,12 @@
         "content",
         "job_id",
         "revision"
+      ],
+      "optional": []
+    },
+    "revise_esign_document": {
+      "required": [
+        "document_id"
       ],
       "optional": []
     },
@@ -900,16 +1407,28 @@
         "source"
       ]
     },
+    "save_esign_template": {
+      "required": [
+        "document_id",
+        "name"
+      ],
+      "optional": [
+        "merge_schema",
+        "purpose"
+      ]
+    },
     "search_companies": {
       "required": [],
       "optional": [
         "bd_status",
+        "client_owner_id",
         "industry",
         "is_client",
         "location",
         "page",
         "per_page",
         "query",
+        "stage",
         "state"
       ]
     },
@@ -950,6 +1469,15 @@
         "status"
       ]
     },
+    "send_esign_document": {
+      "required": [
+        "document_id",
+        "expected_revision",
+        "idempotency_key",
+        "review_hash"
+      ],
+      "optional": []
+    },
     "set_meeting_note": {
       "required": [
         "meeting_id",
@@ -962,6 +1490,31 @@
         "name_or_id"
       ],
       "optional": []
+    },
+    "start_new_shortlist_outcome": {
+      "required": [
+        "candidate_id",
+        "desk_id",
+        "idempotency_key",
+        "job_id",
+        "reason"
+      ],
+      "optional": []
+    },
+    "stop_contact_outreach": {
+      "required": [
+        "contact_id"
+      ],
+      "optional": []
+    },
+    "triage_discovery_queue": {
+      "required": [],
+      "optional": [
+        "desk_choice",
+        "force",
+        "icp_id",
+        "profile_id"
+      ]
     },
     "trigger_deep_research": {
       "required": [],
@@ -976,6 +1529,15 @@
     "unlink_candidate_from_reverse_market_profile": {
       "required": [
         "contact_id"
+      ],
+      "optional": []
+    },
+    "unlink_entity": {
+      "required": [
+        "entity_ids",
+        "entity_type",
+        "target_id",
+        "target_type"
       ],
       "optional": []
     },
@@ -1018,8 +1580,10 @@
         "body",
         "channel",
         "delay_days",
+        "invitation_note_mode",
         "is_active",
         "subject",
+        "video_id",
         "wait_for"
       ]
     },
@@ -1049,11 +1613,15 @@
         "status"
       ],
       "optional": [
+        "close_reason",
         "correction_reason",
         "expected_company_id",
         "guarantee_end_date",
+        "note",
+        "occurred_at",
         "offer_amount",
         "placement_fee",
+        "record_manually",
         "start_date"
       ]
     },
@@ -1067,6 +1635,8 @@
         "bd_status",
         "buying_triggers",
         "careers_url",
+        "client_owner_id",
+        "client_terms_pending",
         "client_tier",
         "default_fee_percent",
         "do_not_contact",
@@ -1147,6 +1717,35 @@
         "work_type"
       ]
     },
+    "update_esign_draft": {
+      "required": [
+        "document_id",
+        "expected_revision"
+      ],
+      "optional": [
+        "candidate_id",
+        "company_id",
+        "contact_id",
+        "custom_message",
+        "fields",
+        "job_id",
+        "merge_values",
+        "purpose",
+        "signers",
+        "title"
+      ]
+    },
+    "update_follow_up": {
+      "required": [
+        "action",
+        "task_id"
+      ],
+      "optional": [
+        "expected_updated_at",
+        "note",
+        "until"
+      ]
+    },
     "update_hot_list_member": {
       "required": [
         "list_id",
@@ -1163,6 +1762,7 @@
       "optional": [
         "auto_prospect",
         "conversation_angles",
+        "desk_choice",
         "desk_sentence",
         "differentiators",
         "disqualifiers",
@@ -1191,6 +1791,7 @@
         "target_company_sizes",
         "target_departments",
         "target_funding_stage",
+        "target_hq_countries",
         "target_industries",
         "target_locations",
         "target_revenue_range",
@@ -1234,6 +1835,7 @@
         "schedule_link_icp_id",
         "sector",
         "seek_classification",
+        "seek_search_policy",
         "skip_agency_filter",
         "target_titles"
       ]
@@ -1253,238 +1855,26 @@
       ],
       "optional": []
     },
-    "withdraw_client_job_shortlist_candidate": {
-      "required": [
-        "candidate_id",
-        "job_id"
-      ],
-      "optional": [
-        "expected_company_id"
-      ]
-    },
-    "create_esign_document": {
-      "required": [
-        "title"
-      ],
-      "optional": [
-        "candidate_id",
-        "company_id",
-        "contact_id",
-        "custom_message",
-        "fields",
-        "file_base64",
-        "filename",
-        "idempotency_key",
-        "job_id",
-        "merge_values",
-        "purpose",
-        "signers",
-        "source_file_id",
-        "template_id"
-      ]
-    },
-    "diagnose_rmp": {
-      "required": [
-        "profile_id"
-      ],
-      "optional": []
-    },
-    "download_esign_document": {
-      "required": [
-        "document_id"
-      ],
-      "optional": []
-    },
-    "generate_candidate_call_prep": {
-      "required": [
-        "contact_id"
-      ],
-      "optional": [
-        "force"
-      ]
-    },
-    "generate_prospect_call_prep": {
-      "required": [
-        "contact_id"
-      ],
-      "optional": [
-        "force"
-      ]
-    },
-    "get_candidate_call_prep": {
-      "required": [
-        "contact_id"
-      ],
-      "optional": []
-    },
-    "get_conversation": {
-      "required": [
-        "conversation_id"
-      ],
-      "optional": [
-        "after",
-        "include_transcript",
-        "version"
-      ]
-    },
-    "get_esign_document": {
-      "required": [
-        "document_id"
-      ],
-      "optional": []
-    },
-    "get_prospect_call_prep": {
-      "required": [
-        "contact_id"
-      ],
-      "optional": []
-    },
-    "list_campaign_variables": {
-      "required": [],
-      "optional": []
-    },
-    "list_esign_documents": {
-      "required": [],
-      "optional": [
-        "candidate_id",
-        "company_id",
-        "contact_id",
-        "job_id",
-        "page",
-        "per_page",
-        "status"
-      ]
-    },
-    "list_esign_source_files": {
-      "required": [],
-      "optional": [
-        "candidate_id",
-        "company_id",
-        "contact_id",
-        "job_id",
-        "page",
-        "per_page"
-      ]
-    },
-    "list_esign_templates": {
-      "required": [],
-      "optional": [
-        "page",
-        "per_page",
-        "purpose"
-      ]
-    },
-    "preview_esign_document": {
-      "required": [
-        "document_id"
-      ],
-      "optional": []
-    },
-    "process_post_call": {
-      "required": [],
-      "optional": [
-        "contact_id",
-        "conversation_id",
-        "dry_run",
-        "meeting_id",
-        "request_id",
-        "source_type"
-      ]
-    },
-    "remind_esign_signer": {
-      "required": [
-        "document_id",
-        "idempotency_key",
-        "signer_id"
-      ],
-      "optional": [
-        "acknowledge_uncertain"
-      ]
-    },
-    "revise_esign_document": {
-      "required": [
-        "document_id"
-      ],
-      "optional": []
-    },
-    "save_esign_template": {
-      "required": [
-        "document_id",
-        "name"
-      ],
-      "optional": [
-        "merge_schema",
-        "purpose"
-      ]
-    },
-    "send_esign_document": {
-      "required": [
-        "document_id",
-        "expected_revision",
-        "idempotency_key",
-        "review_hash"
-      ],
-      "optional": []
-    },
-    "start_new_shortlist_outcome": {
-      "required": [
-        "candidate_id",
-        "desk_id",
-        "idempotency_key",
-        "job_id",
-        "reason"
-      ],
-      "optional": []
-    },
-    "stop_contact_outreach": {
-      "required": [
-        "contact_id"
-      ],
-      "optional": []
-    },
-    "update_esign_draft": {
-      "required": [
-        "document_id",
-        "expected_revision"
-      ],
-      "optional": [
-        "candidate_id",
-        "company_id",
-        "contact_id",
-        "custom_message",
-        "fields",
-        "job_id",
-        "merge_values",
-        "purpose",
-        "signers",
-        "title"
-      ]
-    },
     "void_esign_document": {
       "required": [
         "document_id"
       ],
       "optional": []
     },
-    "get_reverse_market_profile": {
+    "withdraw_client_job_shortlist_candidate": {
       "required": [
-        "profile_id"
-      ],
-      "optional": []
-    },
-    "regenerate_reverse_market_profile": {
-      "required": [
-        "profile_id"
+        "candidate_id",
+        "job_id"
       ],
       "optional": [
-        "apply",
-        "context"
+        "close_reason",
+        "expected_company_id"
       ]
     }
   },
   "notes": [
     "Static snapshot of exposed Kolvera MCP schemas; inspect live tools and actual returned costs before execution.",
-    "Production-branch costs verified 14 October 2026. Capability-specific private flows must be selected from the authenticated account's live tools.",
+    "Credit costs verified 19 December 2026 after the December 2026 credit rescale. Older snapshots use a different credit scale. Capability-specific private flows must be selected from the authenticated account's live tools.",
     "Tool prefixes depend on client connector; listed names are logical names, not literal prefixes."
   ]
 }

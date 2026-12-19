@@ -2,7 +2,7 @@
 name: morning-briefing
 description: Read Kolvera's daily brief, review supported meeting and follow-up evidence, and prioritise the day.
 metadata:
-  last_verified: "2026-10-14"
+  last_verified: "2026-12-19"
   compatible_tools: "Kolvera MCP; inspect live capabilities"
 ---
 
@@ -16,7 +16,9 @@ A scannable daily digest. Everything the user needs to know before the day start
 
 ## Fastest path — `get_morning_brief`
 
-Lead with the purpose-built tool. `get_morning_brief` (param `force_refresh`) returns today's prioritised digest in one call — calendar/day, the replies and people that need a response, follow-ups due, pipeline movement, campaign flags, and tracked ICPs/RMPs — as both markdown and a structured payload. Set `force_refresh=true` to recompose from the latest data.
+Lead with the purpose-built tool. `get_morning_brief` returns today's prioritised digest in one call: calendar, the replies and people that need a response, pipeline movement, campaign flags and tracked desks. It composes the brief if today's does not exist yet. Use `refresh_morning_brief` only when the user wants a mid-day rebuild.
+
+`get_today` is the quick card: follow-ups due, drafts waiting for review, the candidate board, and whether the brief is ready.
 
 Use this first. The manual tools below are a fallback or supplement — pull them only to fill a gap the brief doesn't cover (e.g. deeper campaign-health drill-down or a specific calendar the brief didn't surface).
 
@@ -38,7 +40,9 @@ Use this first. The manual tools below are a fallback or supplement — pull the
 → Flag high-priority new listings (exact role match, high-intent company)
 
 ### 4. Follow-ups due today
-→ Get follow-ups from `get_morning_brief` — it returns the due/overdue next-actions directly. (Note: `search_contacts` has NO next-action or date filter, so it cannot surface follow-ups by date.)
+→ `list_follow_ups` — open tasks grouped as overdue, today, tomorrow and later
+→ To work through them, follow `get_guide` (name="work-my-follow-ups"). Use `update_follow_up` for one task, or `bulk_update_follow_ups` for up to 25 after the user confirms the rows
+→ `create_follow_up` adds a new one
 → `list_meetings` — any meetings with follow-up tasks due
 → Flag overdue follow-ups from previous days
 

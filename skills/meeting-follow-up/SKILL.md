@@ -2,7 +2,7 @@
 name: meeting-follow-up
 description: Review Kolvera meeting or conversation evidence, preview supported post-call processing and prepare scoped notes, actions and follow-up.
 metadata:
-  last_verified: "2026-10-14"
+  last_verified: "2026-12-19"
   compatible_tools: "Kolvera MCP; inspect live capabilities"
 ---
 
@@ -18,5 +18,7 @@ Read [Operations contract](references/operations.md). Select account, contact an
 4. Explain proposed effects and obtain any missing scope before real processing. No fallback between modes. Missing transcript, scope, capability or conflicting identity blocks that step.
 5. Read back results/receipt and review queued drafts. A general meeting wrap does not authorise approving a sending action. Native private close-out is not proof shared CRM was updated; any later publication/mutation requires supported reviewed controls.
 6. Report source ID, coverage/version, performed changes, queued versus sent state, unresolved evidence and next owner/date.
+
+Use `create_follow_up` for a dated next step the user has agreed to.
 
 For an unsupported candidate call or manual note, draft a summary and use only verified authorised record-update tools; do not force it into the BD/client Fathom branch.

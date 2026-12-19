@@ -2,7 +2,7 @@
 name: hot-list-build
 description: Segment reviewed Kolvera desk prospects into S/A/B hot lists using fit, current signals and contact quality.
 metadata:
-  last_verified: "2026-10-14"
+  last_verified: "2026-12-19"
   compatible_tools: "Kolvera MCP; inspect live capabilities"
 ---
 

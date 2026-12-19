@@ -2,7 +2,7 @@
 
 Reusable workflows around Kolvera MCP tools: build a market, work a desk, manage recruitment and prepare reviewed outreach. Standard `SKILL.md` folders work with compatible Agent Skills hosts. The workflow is shared; installation and available tools depend on the client and connected account.
 
-**Verified:** 14 October 2026. Tool/cost snapshot: [contracts/kolvera.json](contracts/kolvera.json). It is an offline compatibility fixture, not a live capability guarantee.
+**Verified:** 19 December 2026. Tool/cost snapshot: [contracts/kolvera.json](contracts/kolvera.json). It is an offline compatibility fixture, not a live capability guarantee.
 
 ## Connect Kolvera first
 
@@ -46,7 +46,7 @@ Download links use the latest reviewed GitHub release. Each ZIP contains one com
 | candidate-pipeline | Record screening evidence and next action | [ZIP](https://github.com/kolverahq/kolvera-skills/releases/latest/download/candidate-pipeline.zip) |
 | deal-pipeline | Review prospects and overdue actions | [ZIP](https://github.com/kolverahq/kolvera-skills/releases/latest/download/deal-pipeline.zip) |
 | recruitment-intake | Turn this approved brief into a Kolvera client job | [ZIP](https://github.com/kolverahq/kolvera-skills/releases/latest/download/recruitment-intake.zip) |
-| candidate-submission | Review this shortlist and submission authority | [ZIP](https://github.com/kolverahq/kolvera-skills/releases/latest/download/candidate-submission.zip) |
+| candidate-submission | Prepare this candidate's submission for my review | [ZIP](https://github.com/kolverahq/kolvera-skills/releases/latest/download/candidate-submission.zip) |
 | meeting-follow-up | Review this Kolvera conversation and next actions | [ZIP](https://github.com/kolverahq/kolvera-skills/releases/latest/download/meeting-follow-up.zip) |
 | rmp-campaign | Prepare this screened candidate's reverse market | [ZIP](https://github.com/kolverahq/kolvera-skills/releases/latest/download/rmp-campaign.zip) |
 | campaign-build | Prepare a reviewed campaign for this audience | [ZIP](https://github.com/kolverahq/kolvera-skills/releases/latest/download/campaign-build.zip) |
@@ -66,11 +66,14 @@ Every skill includes its own Operations contract, so a standalone installation r
 Authorisation persists within its stated scope. Agree paid caps, inspect actual returned cost and stop before exceeding them. Drafting, reviewing or triaging does not authorise external sends.
 
 Verified credit snapshot:
-- Deep Research: fresh 6, expansion 4; smart desk mode returns actual mode/cost/reason.
-- Found verified-email contact: 2.
-- Phone: fresh direct 2, fresh company line 2, cached direct 2, cached company line 1; already-present/BYOK paths differ.
-- Market/Role Intelligence: 23.
-- Company AI research: 1.
+- Deep Research: fresh 38, expansion 19; smart desk mode returns actual mode/cost/reason.
+- Found verified-email contact: 20.
+- Phone: fresh direct 20, fresh company line 20, cached direct 20, cached company line 10; already-present/BYOK paths differ.
+- Market/Role Intelligence: 19.
+- Company AI research: 16, only when the company is confirmed.
+- Job scrapes: 1 per newly saved job, plus 4 per SEEK search.
+
+Kolvera rescaled credits in December 2026. Versions of these skills before v1.6.0 quote the old scale. `get_guide` with name `mcp-tips` returns current prices.
 
 Use released pricing and current tool responses when this snapshot ages. Do not treat lifetime campaign totals as weekly metrics or uncertain async jobs as completed.
 
@@ -88,6 +91,6 @@ python scripts/validate_release.py --root . --archives dist
 Edit the canonical `contracts/operations.md`, then deliberately sync with `python scripts/sync_references.py --write`. CI checks the source, tool/cost fixture, references, pre-fix regressions, standalone archives and checksums. Refresh the snapshot from reviewed current tool schemas/product pricing; CI cannot prove live account permissions.
 Release from a reviewed commit and tag. Publish per-skill ZIPs, bundle, manifest and checksums together. Verify downloaded assets. Source changes do not update previously downloaded or manually copied skills automatically; reinstall/review the new version in each host.
 
-[Audit and remediation ledger](docs/2026-10-14-audit.md) · [Recruitment workflow alignment](docs/recruitment-workflows.md)
+[December 2026 refresh](docs/2026-12-19-refresh.md) · [Audit and remediation ledger](docs/2026-10-14-audit.md) · [Recruitment workflow alignment](docs/recruitment-workflows.md)
 
 MIT. See [LICENSE](LICENSE).
